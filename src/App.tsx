@@ -79,6 +79,15 @@ const projects = Array.from({ length: 6 }, (_, index) => ({
     number: String(index + 1).padStart(2, '0'),
 }));
 
+const selectedProjects = [
+    { number: '01', title: 'Alliance Place', location: 'Ikoyi', image: '/resources/alliance%20place%20ikoyi.png' },
+    { number: '02', title: 'Iconic Office Building', location: 'Warri', image: '/resources/ICONIC%20office%20building%2C%20warri.png' },
+    { number: '03', title: 'The Lagos Arena', location: 'Oniru, Lagos', image: '/resources/the%20lagos%20arena%2C%20oniru%2C%20lagos.png' },
+    { number: '04', title: 'The Oniru Hotel', location: 'Lagos', image: '/resources/the%20oniru%20hotel%2C%20lagos.png' },
+    { number: '05', title: 'The Phoenix', location: 'Ikeja, Lagos', image: '/resources/the%20phoenix%2C%20Ikeja%2C%20Lagos.png' },
+    { number: '06', title: 'Trust Fund HQ', location: 'Abuja', image: '/resources/trust%20fund%20hq%2C%20abuja.png' },
+];
+
 type TeamMember = {
     number: string;
     name: string;
@@ -272,7 +281,28 @@ function ServiceCards({ limit }: { limit?: number }) {
     );
 }
 
-function ProjectCards() {
+function ProjectCards({ selected = false }: { selected?: boolean }) {
+    if (selected) {
+        return (
+            <div className="project-grid">
+                {selectedProjects.map(project => (
+                    <a className="project-card project-card-link" key={project.number} href="#/projects" aria-label={'View ' + project.title + ' on the projects page'}>
+                        <div className="project-art project-image-art">
+                            <img src={project.image} alt={project.title + ', ' + project.location} loading="lazy" />
+                            <span className="project-art-caption">HOS / SELECTED PROJECT</span>
+                        </div>
+                        <div className="project-card-info">
+                            <div className="project-card-meta"><span>PROJECT {project.number}</span><span>SELECTED WORK</span></div>
+                            <h3>{project.title}</h3>
+                            <p>{project.location}</p>
+                            <div className="project-card-bottom"><span>View projects page</span><span className="project-arrow"><ArrowUpRight size={16} /></span></div>
+                        </div>
+                    </a>
+                ))}
+            </div>
+        );
+    }
+
     return (
         <div className="project-grid">
             {projects.map(project => (
@@ -431,11 +461,10 @@ function HomePage() {
             <section className="projects-section section-pad" id="projects">
                 <div className="section-wrap">
                     <div className="projects-heading">
-                        <SectionIntro eyebrow="SELECTED PROJECTS" title={<>Work shaped by<br /><em>careful thinking.</em></>} copy="A selection of HOS Consult projects. Case details are placeholders until approved project information and imagery are supplied." />
+                        <SectionIntro eyebrow="SELECTED PROJECTS" title={<>Work shaped by<br /><em>careful thinking.</em></>} copy="A selection of HOS Consult projects across commercial, hospitality, and residential developments." />
                         <a className="text-link projects-link" href="#/projects">View projects <ArrowUpRight size={16} /></a>
                     </div>
-                    <div className="placeholder-banner"><span className="banner-mark">!</span><p>Portfolio placeholders — add approved project names, locations, scope and images before launch.</p></div>
-                    <ProjectCards />
+                    <ProjectCards selected />
                 </div>
             </section>
             <section className="team-section section-wrap section-pad" id="team">
