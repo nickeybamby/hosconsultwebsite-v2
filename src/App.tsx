@@ -104,6 +104,7 @@ const team: TeamMember[] = [
         name: 'HAKEEM O. SMITH',
         credentials: 'FNIQS, FRICS, FNIM',
         designation: 'Director | Principal Partner',
+        image: '/resources/hakeem_smith.jpg',
         article: [
             'A Fellow of the Nigerian Institute of Quantity Surveyors and Fellow of the Royal Institution of Chartered Surveyors, with over 36 years of experience in building consultancy, construction, and project management, including 34 years post-professional registration. Extensive track record delivering high-value developments across data centres, commercial, hospitality, industrial, and residential sectors, both within Nigeria and internationally.',
             'As Director and Principal Partner, he oversees all projects undertaken by the firm, providing strategic direction, quality assurance, and final sign-off across every stage of delivery. Recognized for authoritative leadership in cost consultancy, arbitration, and dispute resolution, and for building long-standing client relationships built on trust and technical excellence.',
@@ -114,6 +115,7 @@ const team: TeamMember[] = [
         name: 'RHODA WARIKUBU',
         credentials: 'MBA, MNIQS, QSRBN',
         designation: 'Technical Director | Construction Cost Consultant',
+        image: '/resources/rhoda_warikubu.png',
         article: [
             'A seasoned Construction Cost Consultant and Quantity Surveyor with over 16 years of industry experience, including 10 years post-professional registration. Proven expertise in cost management, contract administration, procurement strategy, and project financial control across high-value commercial, residential, hospitality, mixed-use, and data centre developments.',
             'Currently serving as Technical Director, leading multidisciplinary technical teams and delivering projects with minimal cost overruns. Recognized for strategic leadership, value engineering expertise, and strong stakeholder engagement.',
@@ -124,6 +126,7 @@ const team: TeamMember[] = [
         name: 'LENIN A. ADEBALOGUN',
         credentials: 'MNIQS, QSRBN, MPMI',
         designation: 'Senior Procurement Specialist | Senior Quantity Surveyor',
+        image: '/resources/lenin_adebalogun.png',
         article: [
             'A Member of the Nigerian Institute of Quantity Surveyors with 15 years of experience in quantity surveying and procurement, including 9 years post-professional registration. Lenin strives to provide premium quality, excellent quantity surveying and procurement services through commitment, teamwork, integrity, and ethics.',
             'Specialises in procurement strategy and contract administration, with experience spanning hotels, commercial, industrial, mixed-use, and residential developments.',
@@ -135,6 +138,7 @@ const team: TeamMember[] = [
         credentials: 'MNIQS, QSRBN',
         designation: 'Senior Quantity Surveyor | Construction Cost Consultant',
         location: 'Lagos, Nigeria',
+        image: '/resources/james_oyeniyi.png',
         article: [
             'A Member of the Nigerian Institute of Quantity Surveyors and Chartered Quantity Surveyor registered with the Quantity Surveyors Registration Board of Nigeria, with 15 years of experience in building consultancy, construction, and project management, including 7 years post-professional registration. Has been involved with a wide range of projects across commercial, industrial, residential, institutional, and mixed-use developments nationwide.',
             'Brings strong technical grounding in cost management, procurement, and contract administration, with a track record of supporting the successful delivery of projects from feasibility through to final account.',
@@ -146,17 +150,37 @@ const team: TeamMember[] = [
         credentials: 'Member, NIQS | Member, RICS',
         designation: 'Quantity Surveyor | Construction Cost Consultant',
         location: 'Abuja, Nigeria',
+        image: '/resources/segun_fadeyi.png',
         article: [
             'A Member of the Nigerian Institute of Quantity Surveyors and the Royal Institution of Chartered Surveyors, with 27 years of experience in building and infrastructure consultancy, contracting, and construction project management, including 15 years post-professional registration. Has been involved with a wide range of commercial, civil infrastructure, industrial, and residential projects within the country.',
             'Brings deep expertise in contract procurement, cost administration, and claims management, together with recognized strengths in arbitration, dispute resolution, and expert witness work.',
         ],
     },
-    ...Array.from({ length: 3 }, (_, index) => ({
-        number: String(index + 6).padStart(2, '0'),
-        name: 'Name to be added',
+    {
+        number: '06',
+        name: 'NICHOLAS OBAZEI',
+        designation: 'Portfolio Manager | Project Manager | Planning Engineer',
+        location: 'Lagos, Nigeria',
+        image: '/resources/nicholas_obazei.jpeg',
+        article: [
+            'Construction Project Manager with over 7 years of professional experience spanning construction project management, IT project delivery, software development, and technical support. Experienced in coordinating construction projects from planning through execution and completion, managing multidisciplinary teams and consultants, facilitating stakeholder engagement, monitoring project schedules, tracking deliverables, and supporting effective project cost and quality control.',
+            'Brings a multidisciplinary perspective to project delivery, combining practical construction management experience with a strong technical background in ERP implementation, Agile project management, software development, and business process improvement. Also developing expertise in Data Analytics, Business Intelligence, and AI-driven workflow automation, with hands-on experience in Power BI dashboard development and n8n automation to enhance reporting, operational efficiency, and project coordination.',
+        ],
+    },
+    {
+        number: '07',
+        name: 'LANRE ANIFOWOSE',
         designation: 'Designation to be added',
-        article: ['A short professional profile will be added here once the approved biography is provided.'],
-    })),
+        image: '/resources/lanre_anifowose.jpeg',
+        article: ['Executive summary to be added.'],
+    },
+    {
+        number: '08',
+        name: 'OLADELE OLAFIMIHAN',
+        designation: 'Designation to be added',
+        image: '/resources/oladele_olafimihan.png',
+        article: ['Professional summary to be added.'],
+    },
 ];
 
 const email = 'hosconsult@gmail.com';
@@ -352,7 +376,9 @@ function TeamCards() {
                         aria-haspopup="dialog"
                         aria-label={'View profile for ' + person.name + ', ' + person.designation}
                     >
-                        <div className={'team-portrait portrait-' + person.number} aria-hidden="true"><span>{person.number}</span><i /></div>
+                        <div className={'team-portrait portrait-' + person.number} aria-hidden="true">
+                            {person.image ? <img className="team-photo" src={person.image} alt="" loading="lazy" /> : <><span>{person.number}</span><i /></>}
+                        </div>
                         <div className="team-meta"><span>TEAM MEMBER {person.number}</span><span>VIEW PROFILE ↗</span></div>
                         <h3>{person.name}</h3>
                         <p>{person.designation}</p>
@@ -915,7 +941,7 @@ function ProjectsPage() {
             </section>
             <section className="projects-section projects-page-section section-pad">
                 <div className="section-wrap">
-                    <div className="placeholder-banner"><span className="banner-mark">!</span><p>Portfolio placeholders — replace with approved project names, locations, scope and images before launch.</p></div>
+                    
                     <ProjectCards />
                 </div>
             </section>

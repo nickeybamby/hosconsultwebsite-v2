@@ -989,6 +989,13 @@ h2 em {
   place-items: center;
   background: #e7e5df;
 }
+.team-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 .team-portrait > span {
   position: absolute;
   top: 12px;
